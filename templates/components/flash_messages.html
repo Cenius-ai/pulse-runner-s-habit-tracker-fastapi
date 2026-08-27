@@ -1,0 +1,14 @@
+{% macro render_flashes(flashes) %}
+{% if flashes %}
+<div class="flash-container" role="alert" aria-live="polite">
+  {% for f in flashes %}
+  <div class="flash flash--{{ f.category }}">
+    <span class="flash__icon">
+      {% if f.category == 'success' %}✓{% elif f.category == 'error' %}✕{% else %}ℹ{% endif %}
+    </span>
+    <span class="flash__text">{{ f.message }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endmacro %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+<div class="page settings-page">
+  <!-- Weekly Goal -->
+  <div class="card form-card">
+    <div class="card__header">
+      <h1 class="card__title">Weekly Goal</h1>
+      <p class="card__subtitle">Set a target distance to stay motivated each week.</p>
+    </div>
+
+    <form method="post" action="/settings" class="form" novalidate>
+      <div class="form-group {% if error %}form-group--error{% endif %}">
+        <label for="goal" class="form-label">Target distance (km per week)</label>
+        <input
+          type="number"
+          id="goal"
+          name="weekly_goal_km"
+          class="form-input"
+          value="{{ weekly_goal }}"
+          min="0"
+          step="0.5"
+          placeholder="e.g. 25"
+          required
+          aria-describedby="{% if error %}goal-error{% endif %}"
+        >
+        {% if error %}
+        <span id="goal-error" class="form-error" role="alert">{{ error }}</span>
+        {% endif %}
+        <span class="form-hint">Set to 0 to disable goal tracking.</span>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary">Save Goal</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Appearance -->
+  <div class="card">
+    <div class="card__header">
+      <h2 class="card__title">Appearance</h2>
+    </div>
+    <div class="setting-row">
+      <div class="setting-row__info">
+        <span class="setting-row__label">Colour Theme</span>
+        <span class="setting-row__desc">{{ 'Dark' if dark_mode else 'Light' }} mode</span>
+      </div>
+      <a href="/toggle-theme" class="btn btn--secondary" role="button">
+        Switch to {{ 'Light' if dark_mode else 'Dark' }}
+      </a>
+    </div>
+  </div>
+
+  <!-- About -->
+  <div class="card">
+    <div class="card__header">
+      <h2 class="card__title">About Pulse</h2>
+    </div>
+    <div class="about-content">
+      <p>Pulse is a lightweight habit tracker for runners. Log your daily runs, build streaks, and hit your weekly distance goals — all from a clean, fast interface.</p>
+      <p class="text-muted">Version 1.0.0 · Built with FastAPI + SQLite · No accounts, no tracking, no nonsense.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

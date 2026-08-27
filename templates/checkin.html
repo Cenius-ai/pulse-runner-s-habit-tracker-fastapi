@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Check In{% endblock %}
+
+{% block content %}
+<div class="page checkin-page">
+  <div class="card form-card">
+    <div class="card__header">
+      <h1 class="card__title">Log Your Run</h1>
+      <p class="card__subtitle">Record today's effort and keep your streak alive.</p>
+    </div>
+
+    <form method="post" action="/checkin" class="form" novalidate>
+      <!-- Date -->
+      <div class="form-group {% if errors.date %}form-group--error{% endif %}">
+        <label for="date" class="form-label">Date</label>
+        <input
+          type="date"
+          id="date"
+          name="checkin_date"
+          class="form-input"
+          value="{{ form_data.date }}"
+          max="{{ today }}"
+          required
+          aria-describedby="date-hint {% if errors.date %}date-error{% endif %}"
+        >
+        <span id="date-hint" class="form-hint">Cannot be set in the future.</span>
+        {% if errors.date %}
+        <span id="date-error" class="form-error" role="alert">{{ errors.date }}</span>
+        {% endif %}
+      </div>
+
+      <!-- Distance -->
+      <div class="form-group {% if errors.distance_km %}form-group--error{% endif %}">
+        <label for="distance" class="form-label">Distance (km)</label>
+        <input
+          type="number"
+          id="distance"
+          name="distance_km"
+          class="form-input"
+          value="{{ form_data.distance_km }}"
+          min="0.1"
+          step="0.1"
+          placeholder="e.g. 5.0"
+          required
+          aria-describedby="{% if errors.distance_km %}distance-error{% endif %}"
+        >
+        {% if errors.distance_km %}
+        <span id="distance-error" class="form-error" role="alert">{{ errors.distance_km }}</span>
+        {% endif %}
+      </div>
+
+      <!-- Duration -->
+      <div class="form-group {% if errors.duration_min %}form-group--error{% endif %}">
+        <label for="duration" class="form-label">Duration (minutes)</label>
+        <input
+          type="number"
+          id="duration"
+          name="duration_min"
+          class="form-input"
+          value="{{ form_data.duration_min }}"
+          min="1"
+          step="1"
+          placeholder="e.g. 30"
+          required
+          aria-describedby="{% if errors.duration_min %}duration-error{% endif %}"
+        >
+        {% if errors.duration_min %}
+        <span id="duration-error" class="form-error" role="alert">{{ errors.duration_min }}</span>
+        {% endif %}
+      </div>
+
+      <!-- Notes -->
+      <div class="form-group">
+        <label for="notes" class="form-label">Notes <span class="form-label--optional">(optional)</span></label>
+        <textarea
+          id="notes"
+          name="notes"
+          class="form-input form-textarea"
+          rows="3"
+          maxlength="500"
+          placeholder="How did it feel? Terrain, weather, thoughts…"
+        >{{ form_data.notes }}</textarea>
+      </div>
+
+      <!-- Submit -->
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary btn--full">
+          Save Check-In
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

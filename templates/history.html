@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+
+{% block content %}
+<div class="page history-page">
+  <!-- Streak badges -->
+  <section class="streak-badges" aria-label="Streak summary">
+    <div class="badge-card badge-card--current">
+      <span class="badge-card__icon">🔥</span>
+      <div class="badge-card__body">
+        <span class="badge-card__label">Current Streak</span>
+        <span class="badge-card__value">{{ streak }} day{% if streak != 1 %}s{% endif %}</span>
+      </div>
+    </div>
+    <div class="badge-card badge-card--best">
+      <span class="badge-card__icon">⭐</span>
+      <div class="badge-card__body">
+        <span class="badge-card__label">Longest Streak</span>
+        <span class="badge-card__value">{{ longest_streak }} day{% if longest_streak != 1 %}s{% endif %}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Check-in list -->
+  <section class="card" aria-label="All check-ins">
+    <div class="card__header">
+      <h1 class="card__title">All Runs</h1>
+      <span class="card__badge">{{ total_count }} total</span>
+    </div>
+
+    {% if checkins %}
+    <div class="table-container">
+      <table class="data-table" role="table">
+        <caption class="sr-only">List of all running check-ins, sorted by date descending.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Distance</th>
+            <th scope="col">Duration</th>
+            <th scope="col">Pace</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in checkins %}
+          <tr>
+            <td class="cell-date" data-label="Date">
+              <span class="date-display">
+                <span class="date-display__day">{{ item.checkin.date.strftime('%d') }}</span>
+                <span class="date-display__month">{{ item.checkin.date.strftime('%b') }}</span>
+              </span>
+            </td>
+            <td class="cell-dist" data-label="Distance">{{ "%.1f"|format(item.checkin.distance_km) }} km</td>
+            <td class="cell-dur" data-label="Duration">{{ item.checkin.duration_min }} min</td>
+            <td class="cell-pace" data-label="Pace">{{ "%.1f"|format(item.pace) }} min/km</td>
+            <td class="cell-notes" data-label="Notes">
+              {% if item.checkin.notes %}
+              {{ item.checkin.notes }}
+              {% else %}
+              <span class="text-muted">—</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-state__icon">🏃</div>
+      <h2 class="empty-state__title">No runs yet</h2>
+      <p class="empty-state__text">Every journey starts with a single step. <a href="/checkin">Log your first run</a>!</p>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
