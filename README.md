@@ -34,7 +34,7 @@ _Local clone? See [Quick start](#quick-start) below. cenius.ai is the zero-setup
 
 ## Architecture
 
-A self-contained FastAPI project (35 files): top-level directories include `static/`, `templates/`, `tests/`, `utils/`. `install.sh` provisions dependencies and seeds demo data so the app starts with something real to explore. Step-by-step setup guide: [`INSTALL.md`](INSTALL.md).
+A self-contained FastAPI project (24 files): top-level directories include `static/`, `templates/`, `tests/`, `utils/`. `install.sh` provisions dependencies and seeds demo data so the app starts with something real to explore. Step-by-step setup guide: [`INSTALL.md`](INSTALL.md).
 
 ## Quick start
 
